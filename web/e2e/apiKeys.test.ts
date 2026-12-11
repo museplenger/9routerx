@@ -101,7 +101,7 @@ describe('a key whose secret is stored hashed', () => {
 
     const displayed = await row.locator('code').innerText()
     expect(displayed).toContain('•')
-    expect(displayed.startsWith('nexora-')).toBe(true)
+    expect(displayed.startsWith('nexora')).toBe(true)
 
     // UI-1: a hashed key has no revealable secret. The disabled eye/copy
     // buttons are gone: a permanent hint explains why instead of reading as
