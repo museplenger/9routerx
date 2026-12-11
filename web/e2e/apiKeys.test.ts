@@ -101,7 +101,7 @@ describe('a key whose secret is stored hashed', () => {
 
     const displayed = await row.locator('code').innerText()
     expect(displayed).toContain('•')
-    expect(displayed.startsWith('sk-')).toBe(true)
+    expect(displayed.startsWith('nexora-')).toBe(true)
 
     // UI-1: a hashed key has no revealable secret. The disabled eye/copy
     // buttons are gone: a permanent hint explains why instead of reading as
@@ -120,7 +120,7 @@ describe('a key whose secret is stored hashed', () => {
     const created = modal.locator('input[readonly]').first()
     await created.waitFor({ timeout: 10_000 })
     const secret = (await created.inputValue()).trim()
-    expect(secret.startsWith('sk-')).toBe(true)
+    expect(secret.startsWith('nexora-')).toBe(true)
     await page.getByRole('button', { name: 'Done' }).click()
 
     // The row must not carry it: what the list gives back is the mask.
@@ -148,7 +148,7 @@ describe('a key whose secret is stored hashed', () => {
     const deadline = Date.now() + 10_000
     while (Date.now() < deadline) {
       const text = (await keyRow(page, key).locator('code').innerText()).trim()
-      if (/^sk-[a-f0-9]{32}$/.test(text)) {
+      if (/^nexora-[a-f0-9]{32}$/.test(text)) {
         rotated = text
         break
       }
