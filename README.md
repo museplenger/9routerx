@@ -2,7 +2,7 @@
 
 ![9RouterX — Local AI Router, LLM Gateway, and Token Saver Single Binary](docs/diagrams/readme-hero.svg)
 
-# 9RouterX — FREE AI Router & Token Saver (Single Binary)
+# Nexora 9RouterX — FREE AI Router & Token Saver (Single Binary)
 
 **High-performance local AI gateway and OpenAI/Anthropic-compatible LLM router compiled into a single Go binary.**
 
@@ -13,13 +13,13 @@ Cut tool-output token consumption by **20–40%**, automate multi-tier failover 
 If 9RouterX helps your workflow, please give the repository a star — it helps other developers discover the project.
 
 <a href="https://trendshift.io/repositories/348263?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-348263" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/348263/daily?language=Go" alt="yanstd888%2F9routerx | Trendshift" width="250" height="55"/></a> <br>
-[![CI](https://github.com/yanstd888/9routerx/actions/workflows/ci.yml/badge.svg)](https://github.com/yanstd888/9routerx/actions/workflows/ci.yml)
-[![Release CI](https://github.com/yanstd888/9routerx/actions/workflows/release.yml/badge.svg)](https://github.com/yanstd888/9routerx/actions/workflows/release.yml)
+[![CI](https://github.com/museplenger/9routerx/actions/workflows/ci.yml/badge.svg)](https://github.com/museplenger/9routerx/actions/workflows/ci.yml)
+[![Release CI](https://github.com/museplenger/9routerx/actions/workflows/release.yml/badge.svg)](https://github.com/museplenger/9routerx/actions/workflows/release.yml)
 [![npm version](https://img.shields.io/npm/v/9routerx.svg?style=flat-square&logo=npm)](https://www.npmjs.com/package/9routerx)
 [![npm downloads](https://img.shields.io/npm/dm/9routerx.svg?style=flat-square&label=downloads&color=22c55e)](https://www.npmjs.com/package/9routerx)
-[![GHCR Container](https://img.shields.io/badge/GHCR-yanstd888%2F9routerx-2496ED?style=flat-square&logo=github&logoColor=white)](https://github.com/yanstd888/9routerx/pkgs/container/9routerx)
-[![Container & Binary Pulls](https://img.shields.io/github/downloads/yanstd888/9routerx/total?style=flat-square&logo=docker&logoColor=blue&label=Docker%20pulls&color=0ea5e9)](https://github.com/yanstd888/9routerx/pkgs/container/9routerx)
-[![Telegram Community](https://img.shields.io/badge/Telegram-%40aiclub__id-26A5E4?style=flat-square&logo=telegram)](https://t.me/aiclub_id)
+[![GHCR Container](https://img.shields.io/badge/GHCR-yanstd888%2F9routerx-2496ED?style=flat-square&logo=github&logoColor=white)](https://github.com/museplenger/9routerx/pkgs/container/9routerx)
+[![Container & Binary Pulls](https://img.shields.io/github/downloads/yanstd888/9routerx/total?style=flat-square&logo=docker&logoColor=blue&label=Docker%20pulls&color=0ea5e9)](https://github.com/museplenger/9routerx/pkgs/container/9routerx)
+[![Telegram Community](https://img.shields.io/badge/Telegram-%40aiclub__id-26A5E4?style=flat-square&logo=telegram)](https://t.me/NexoraRounter)
 
 
 [Quick Start](#quick-start) • [Why 9RouterX?](#why-9routerx) • [Comparison](#9routerx-vs-9router-vs-omniroute) • [Key Features](#key-features) • [What's New](#whats-new) • [Supported Clients](#supported-ai-coding-clients) • [Free Providers](#free-ai-providers-and-keyless-models-catalog) • [Database Sharing](#sharing-a-database-with-9router) • [Screenshots](#screenshots) • [Setup Guide](#setup-guide-summary-and-wiki-documentation) • [Architecture Matrix](#architecture-comparison) • [FAQ](#frequently-asked-questions-faq) • [Docs](#docs) • [Wiki](https://yanstd888.github.io/9routerx/)
@@ -50,7 +50,7 @@ npm install -g 9routerx
 # or build from source (Go 1.27+)
 go install 9routerx/proxy/cmd/9routerx@latest
 # or Docker
-docker run -p 20128:20128 ghcr.io/yanstd888/9routerx:latest
+docker run -p 20128:20128 ghcr.io/museplenger/9routerx:latest
 ```
 
 Termux (Android): `pkg install golang git && go install 9routerx/proxy/cmd/9routerx@latest`.
@@ -256,7 +256,7 @@ irm https://raw.githubusercontent.com/yanstd888/9routerx/main/install.ps1 | iex
 
 **Option C — Prebuilt Standalone Binaries:**
 
-Download `9routerx-linux-amd64`, `9routerx-linux-arm64`, `9routerx-darwin-amd64`, `9routerx-darwin-arm64`, or `9routerx-windows-amd64.exe` from [GitHub Releases](https://github.com/yanstd888/9routerx/releases). These are executable assets, not archives; verify them against `SHA256SUMS.txt`.
+Download `9routerx-linux-amd64`, `9routerx-linux-arm64`, `9routerx-darwin-amd64`, `9routerx-darwin-arm64`, or `9routerx-windows-amd64.exe` from [GitHub Releases](https://github.com/museplenger/9routerx/releases). These are executable assets, not archives; verify them against `SHA256SUMS.txt`.
 
 ### 2. Start & Create API Key
 
@@ -315,16 +315,16 @@ docker run -d \
   -e DATA_DIR=/data \
   -e HOST=0.0.0.0 \
   -e INITIAL_PASSWORD=your-secure-password \
-  ghcr.io/yanstd888/9routerx:latest
+  ghcr.io/museplenger/9routerx:latest
 ```
 
-* **Experimental Builds:** To test bleeding-edge commits from the experimental branch, pull `ghcr.io/yanstd888/9routerx:exp` (`docker pull ghcr.io/yanstd888/9routerx:exp`). Experimental workflow builds only publish to the `exp` tag and never overwrite `latest`.
+* **Experimental Builds:** To test bleeding-edge commits from the experimental branch, pull `ghcr.io/museplenger/9routerx:exp` (`docker pull ghcr.io/museplenger/9routerx:exp`). Experimental workflow builds only publish to the `exp` tag and never overwrite `latest`.
 
 ### Install Alternatives & Build from Source
 
-**Release binary:** download from [GitHub Releases](https://github.com/yanstd888/9routerx/releases/latest) and verify against `SHA256SUMS.txt`.
+**Release binary:** download from [GitHub Releases](https://github.com/museplenger/9routerx/releases/latest) and verify against `SHA256SUMS.txt`.
 
-**Experimental builds:** unpublished work ships as experimental builds — GitHub Releases marks them **Pre-release** (so `9routerx update` keeps pointing at stable), and GHCR tags them `exp` (`ghcr.io/yanstd888/9routerx:exp`), never `latest`. Opt in only to help shake out bugs.
+**Experimental builds:** unpublished work ships as experimental builds — GitHub Releases marks them **Pre-release** (so `9routerx update` keeps pointing at stable), and GHCR tags them `exp` (`ghcr.io/museplenger/9routerx:exp`), never `latest`. Opt in only to help shake out bugs.
 
 **Build from source:** prerequisites Go 1.27 and Bun 1.x (dashboard is embedded into the binary, so build web first) — then `make build`. Full flags and steps: [wiki — installation](https://yanstd888.github.io/9routerx/installation.html).
 
@@ -644,7 +644,7 @@ When a request hits a `429` rate limit, quota exhaustion, or upstream `5xx` erro
 <details>
 <summary><strong>7. How do I run 9RouterX in the background or update to the latest release?</strong></summary>
 
-Use the built-in daemon commands: `9routerx start`, `9routerx status`, `9routerx restart`, `9routerx logs -n 100`, and `9routerx stop`. To update, run `npm install -g 9routerx@latest`, `9routerx update`, or pull the latest GHCR container (`ghcr.io/yanstd888/9routerx:latest`).
+Use the built-in daemon commands: `9routerx start`, `9routerx status`, `9routerx restart`, `9routerx logs -n 100`, and `9routerx stop`. To update, run `npm install -g 9routerx@latest`, `9routerx update`, or pull the latest GHCR container (`ghcr.io/museplenger/9routerx:latest`).
 </details>
 
 ## Contributing
@@ -668,7 +668,7 @@ Repository references:
 - [`CHANGELOG.md`](CHANGELOG.md) — release history. Work merged since the last tag lives in `.changes/` fragments and is folded in at the next release; the dashboard's changelog modal shows both. Check what you are running with `9routerx version`.
 
 
-**VS Code extension:** use 9RouterX as a language model provider inside VS Code / Copilot Chat, with a status-bar quota indicator — published on [Open VSX](https://open-vsx.org/extension/yanstd888/9routerx) (source: [yanstd888/9routerx-vscode](https://github.com/yanstd888/9routerx-vscode)).
+**VS Code extension:** use 9RouterX as a language model provider inside VS Code / Copilot Chat, with a status-bar quota indicator — published on [Open VSX](https://open-vsx.org/extension/yanstd888/9routerx) (source: [yanstd888/9routerx-vscode](https://github.com/museplenger/9routerx-vscode)).
 
 ## Acknowledgments
 
@@ -715,7 +715,7 @@ copied into this repository.
 
 ## Contributors
 9RouterX stands on the work of its maintainers and every contributor whose commit landed here. Thank you.
-[![Contributors](https://contrib.rocks/image?repo=yanstd888/9routerx&max=150&columns=15&anon=1)](https://github.com/yanstd888/9routerx/graphs/contributors)
+[![Contributors](https://contrib.rocks/image?repo=yanstd888/9routerx&max=150&columns=15&anon=1)](https://github.com/museplenger/9routerx/graphs/contributors)
 
 ## Star History
 
@@ -723,12 +723,12 @@ copied into this repository.
 
 ## License
 
-MIT License — see [`LICENSE`](https://github.com/yanstd888/9routerx/blob/main/LICENSE).
+MIT License — see [`LICENSE`](https://github.com/museplenger/9routerx/blob/main/LICENSE).
 
 ---
 
 ## Attribution
 
-**9RouterX — all source code port and modification by [yanstd888](https://github.com/yanstd888/) — [t.me/aiclub_id](https://t.me/aiclub_id).**
+**9RouterX — all source code port and modification by [yanstd888](https://github.com/yanstd888/) — [t.me/aiclub_id](https://t.me/NexoraRounter).**
 
 This repository is an independent Go + Svelte port of [9Router](https://github.com/decolua/9router) (MIT); all port and modification work is by Muhammad Dian (yanstd888). Re-hosting this code without the LICENSE copyright notice and this attribution violates the MIT license terms. For the full file-by-file ownership breakdown, see [`ATTRIBUTION.md`](ATTRIBUTION.md).
