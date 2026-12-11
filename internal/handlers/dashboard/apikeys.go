@@ -269,7 +269,7 @@ func (h *DashboardHandler) HandleCreateApiKey(w http.ResponseWriter, r *http.Req
 		req.ID = uuid.New().String()
 	}
 	if req.Key == "" {
-		req.Key = "sk-" + strings.ReplaceAll(uuid.New().String(), "-", "")
+		req.Key = "nexora-" + strings.ReplaceAll(uuid.New().String(), "-", "")
 	}
 
 	verifier, err := keikey.Hash(req.Key)
@@ -319,7 +319,7 @@ func (h *DashboardHandler) HandleRotateApiKey(w http.ResponseWriter, r *http.Req
 		return
 	}
 
-	plaintext := "sk-" + strings.ReplaceAll(uuid.New().String(), "-", "")
+	plaintext := "nexora-" + strings.ReplaceAll(uuid.New().String(), "-", "")
 	verifier, err := keikey.Hash(plaintext)
 	if err != nil {
 		handlerutil.WriteJSONError(w, http.StatusInternalServerError, err.Error())
