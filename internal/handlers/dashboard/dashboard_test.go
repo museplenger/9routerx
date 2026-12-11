@@ -459,7 +459,7 @@ func TestApiKeysEndpoints(t *testing.T) {
 	}
 	genID, okID := createResp["id"].(string)
 	genKey, okKey := createResp["key"].(string)
-	if !okID || genID == "" || !okKey || len(genKey) < 3 || genKey[:3] != "sk-" {
+	if !okID || genID == "" || !okKey || len(genKey) < 7 || genKey[:7] != "nexora-" {
 		t.Fatalf("expected auto-generated id and sk-... key, got id=%s, key=%s", genID, genKey)
 	}
 
