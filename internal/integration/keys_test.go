@@ -61,8 +61,8 @@ func TestApiKeyLifecycle(t *testing.T) {
 		Key string `json:"key"`
 	}
 	created.Decode(t, &createResp)
-	if createResp.Key == "" || !strings.HasPrefix(createResp.Key, "sk-") {
-		t.Fatalf("POST /api/keys key = %q, want a generated sk- secret returned once", createResp.Key)
+	if createResp.Key == "" || !strings.HasPrefix(createResp.Key, "nexora-") {
+		t.Fatalf("POST /api/keys key = %q, want a generated nexora- secret returned once", createResp.Key)
 	}
 	id := createResp.ID
 
